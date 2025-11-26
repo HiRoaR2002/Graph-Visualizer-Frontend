@@ -102,28 +102,29 @@ export default function TransactionList({
         </span>
       </div>
 
-      <div className="flex gap-2">
-        <input
-          className="flex-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          placeholder="Search by transaction ID..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+      <div className="flex flex-col gap-2">
+        <div className="flex gap-2 ">
+          <input
+            className="flex-1 p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            placeholder="Search by transaction ID..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
 
-        <select
-          className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
-          value={ipFilter}
-          onChange={(e) => setIpFilter(e.target.value)}
-          aria-label="Filter by IP address"
-        >
-          <option value="">All IPs</option>
-          {ips.map((ip) => (
-            <option key={ip} value={ip}>
-              {ip}
-            </option>
-          ))}
-        </select>
-
+          <select
+            className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+            value={ipFilter}
+            onChange={(e) => setIpFilter(e.target.value)}
+            aria-label="Filter by IP address"
+          >
+            <option value="">All IPs</option>
+            {ips.map((ip) => (
+              <option key={ip} value={ip}>
+                {ip}
+              </option>
+            ))}
+          </select>
+        </div>
         <select
           className="p-2 border rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
           value={deviceFilter}
